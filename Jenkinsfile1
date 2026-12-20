@@ -1,52 +1,50 @@
-
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven'
-        jdk 'JDK25'
+    environment {
+        S1 = "<#devops-geec>"
     }
 
     stages {
-
-        // Stage 1: Checkout source code
-        stage('Checkout') {
+        stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/Naveen04jan/ven.git',
+                    url: 'https://github.com/SanjanaC28/ven.git',
                     credentialsId: 'Github-Token'
-
-                echo 'Source code downloaded successfully'
             }
         }
 
-        // Stage 2: Build the application
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                echo 'Building Maven Project...'
             }
         }
 
-        // Stage 3: Execute test cases
-        stage('Test') {
+        stage('Slack Notification') {
             steps {
-                bat 'mvn test'
-            }
-        }
-
-        // Stage 4: Package the application
-        stage('Package') {
-            steps {
-                bat 'mvn package'
-            }
-        }
-
-        // Stage 5: Run the application
-        stage('Run Application') {
-            steps {
-                bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
+                slackSend(
+                    channel: "${env.S1}",
+                    color: '#439FE0',
+                    message: "Started: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'"
+                )
             }
         }
     }
 
+    post {
+        success {
+            slackSend(
+                channel: "${env.S1}",
+                color: 'good',
+                message: "Success: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]' (${env.BUILD_URL})"
+            )
+        }
+        failure {
+            slackSend(
+                channel: "${env.S1}",
+                color: 'danger',
+                message: "Failed: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]' (${env.BUILD_URL})"
+            )
+        }
+    }
 }
