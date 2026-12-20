@@ -2,15 +2,14 @@ pipeline {
     agent any
 
     environment {
-        S1 = "<#devops-gsec>"
+        S1 = "#devops-gsec"
     }
 
     stages {
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/SanjanaC28/ven.git',
-                    credentialsId: 'Github-Token'
+                    url: 'https://github.com/SanjanaC28/ven.git'
             }
         }
 
