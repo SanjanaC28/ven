@@ -4,7 +4,7 @@ pipeline {
     environment {
         S1 = "#devops-gsec"
     }
-
+ 
     stages {
         stage('Git Checkout') {
             steps {
