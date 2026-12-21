@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        S1 = "#devops-gsec"
+        S1 = "#devops-gsecc"
     }
  
     stages {
